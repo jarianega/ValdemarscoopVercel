@@ -1,10 +1,9 @@
-export enum UnitType {
-    GRAMS,
-    KILOGRAMS,
-    MILLILITERS,
-    CENTILITERS,
-    DECILITERS,
-    LITERS,
-    PIECES,
-    CANS
-}
+export type UnitType =
+    "g" |
+    "kg" |
+    "ml" |
+    "cl" |
+    "dl" |
+    "l" |
+    "stk" |
+    "ds"

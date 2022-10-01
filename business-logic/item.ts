@@ -29,39 +29,7 @@ export class Item {
         return this.unitType;
     }
 
-    public convertUnitTypeToString(): string | null {
-        if(this.unitType == UnitType.GRAMS){
-            return "g";
-        }
-
-        if(this.unitType == UnitType.KILOGRAMS){
-            return "kg";
-        }
-
-        if(this.unitType == UnitType.MILLILITERS) {
-            return "ml";
-        }
-
-        if(this.unitType == UnitType.CENTILITERS) {
-            return "cl";
-        }
-
-        if(this.unitType == UnitType.DECILITERS) {
-            return "dl";
-        }
-
-        if(this.unitType == UnitType.LITERS) {
-            return "l";
-        }
-
-        if(this.unitType == UnitType.PIECES) {
-            return "stk";
-        }
-
-        if(this.unitType == UnitType.CANS) {
-            return this.units == 1 ? "dåse" : "dåser";
-        }
-
-        return null;
+    public toString() {
+        return `${this.units} ${this.unitType} ${this.name}`
     }
 }
