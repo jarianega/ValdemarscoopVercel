@@ -1,7 +1,6 @@
 import { TextField, Container, FormControl, InputLabel, MenuItem, Select, Button } from "@mui/material";
 import { Box } from "@mui/system";
 import { useState } from "react";
-import styles from "./index.module.scss";
 
 export default function ValdemarsCoopPage() {
   const [source, setSource] = useState<SourceType>("Valdemarscoop");
@@ -43,7 +42,6 @@ export default function ValdemarsCoopPage() {
           fullWidth
           rows={20}
           placeholder={`Enter source text from ${source}`}
-          className={styles["my-textfield"]}
           margin="normal"
         />
       </Box>
@@ -75,7 +73,6 @@ export default function ValdemarsCoopPage() {
           multiline
           fullWidth
           rows={18.4}
-          className={styles["my-textfield"]}
           margin="normal"
           inputProps={{
             readOnly: true
@@ -83,8 +80,7 @@ export default function ValdemarsCoopPage() {
         />
 
         <Button
-          variant="outlined"
-          className={styles["my-button"]}>
+          variant="outlined">
           Syncronize
         </Button>
 
