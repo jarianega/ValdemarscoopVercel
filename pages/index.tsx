@@ -1,6 +1,7 @@
 import { TextField, Container, FormControl, InputLabel, MenuItem, Select, Button } from "@mui/material";
 import { Box } from "@mui/system";
 import { ChangeEvent, useState } from "react";
+import { ShoppingList } from "../business-logic/shopping-list";
 import { ShoppingListFactory, SourceType } from "../business-logic/shopping-list-source/shopping-list-factory";
 import { ValdemarsroShoppingListFactory } from "../business-logic/shopping-list-source/valdemarsro-shopping-list-factory";
 import styles from "./index.module.scss";
@@ -9,6 +10,7 @@ export default function ValdemarsCoopPage() {
   const [sourceType, setSourceType] = useState<SourceType>("Valdemarsro");
   const [destinationType, setDestinationType] = useState<DestinationType>("CoopTest");
   const [destinationText, setDestinationText] = useState("");
+  const [shoppingList, setShoppingList] = useState<ShoppingList>();
 
   function onSourceTextChanged(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>){
     let factory: ShoppingListFactory;
@@ -19,10 +21,27 @@ export default function ValdemarsCoopPage() {
     }
 
     const shoppingList = factory.createShoppingListWithItemsFromText(e.target.value);
+    setShoppingList(shoppingList);
 
     let shoppingListStringArray = shoppingList.getItems().map(item => item.toString());
 
     setDestinationText(shoppingListStringArray.join("\n"));
+  }
+
+  function onSyncronizeClicked(){
+    if(!shoppingList){
+      return;
+    }
+    fetch("http://localhost:5040/syncronize-shopping-list", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        "items": shoppingList.getItems(),
+      "destinationType": destinationType
+      })
+    })
   }
 
   return <>
@@ -113,7 +132,8 @@ export default function ValdemarsCoopPage() {
           variant="outlined"
           style={{
             alignSelf: "flex-end"
-          }}>
+          }}
+          onClick={onSyncronizeClicked}>
           Syncronize
         </Button>
 

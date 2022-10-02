@@ -21,8 +21,8 @@ export class ValdemarsroShoppingListFactory implements ShoppingListFactory {
                     let unitType = unitLineWords[1];
 
                     const item = new Item(nextLine);
-                    item.setUnits(units);
-                    item.setUnitType(unitType as UnitType);
+                    item.units = units;
+                    item.unitType =unitType as UnitType;
 
                     shoppingList.addItem(item);
                 }
