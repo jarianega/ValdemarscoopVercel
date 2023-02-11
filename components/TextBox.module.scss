@@ -1,0 +1,19 @@
+@import 'global';
+
+.text-field {
+    display: flex;
+    flex-grow: 1;
+    outline: none;
+    border-color: $color;
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 5px;
+    width: 100%;
+    padding-left: $horisontal-padding;
+    padding-right: $horisontal-padding;
+    padding-top: $vertical-padding;
+    padding-bottom: $vertical-padding;
+    transition-property: opacity, background-color, outline-color;
+    transition-duration: 350ms;
+    resize: none;
+}

@@ -1,6 +1,6 @@
 import { TextField, Container, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Box } from "@mui/system";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { ShoppingList } from "../business-logic/shopping-list";
 import { ShoppingListFactory, SourceType } from "../business-logic/shopping-list-source/shopping-list-factory";
 import { ValdemarsroShoppingListFactory } from "../business-logic/shopping-list-source/valdemarsro-shopping-list-factory";
@@ -10,19 +10,24 @@ import styles from "./index.module.scss";
 
 export default function ValdemarsCoopPage() {
   const [sourceType, setSourceType] = useState<SourceType>("Valdemarsro");
+  const [sourceText, setSourceText] = useState("");
   const [destinationType, setDestinationType] = useState<DestinationType>("CoopTest");
   const [destinationText, setDestinationText] = useState("");
   const [shoppingList, setShoppingList] = useState<ShoppingList>();
 
-  function onSourceTextChanged(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>){
+  useEffect(() =>
+    onSourceTextChanged(sourceText),
+    [sourceText])
+
+  function onSourceTextChanged(newText: string) {
     let factory: ShoppingListFactory;
-    if(sourceType === "Valdemarsro"){
-        factory = new ValdemarsroShoppingListFactory();
+    if (sourceType === "Valdemarsro") {
+      factory = new ValdemarsroShoppingListFactory();
     } else {
       throw new Error();
     }
 
-    const shoppingList = factory.createShoppingListWithItemsFromText(e.target.value);
+    const shoppingList = factory.createShoppingListWithItemsFromText(newText);
     setShoppingList(shoppingList);
 
     let shoppingListStringArray = shoppingList.getItems().map(item => item.toString());
@@ -30,8 +35,8 @@ export default function ValdemarsCoopPage() {
     setDestinationText(shoppingListStringArray.join("\n"));
   }
 
-  function onSyncronizeClicked(){
-    if(!shoppingList){
+  function onSyncronizeClicked() {
+    if (!shoppingList) {
       return;
     }
     fetch("http://localhost:5040/syncronize-shopping-list", {
@@ -41,7 +46,7 @@ export default function ValdemarsCoopPage() {
       },
       body: JSON.stringify({
         "items": shoppingList.getItems(),
-      "destinationType": destinationType
+        "destinationType": destinationType
       })
     })
   }
@@ -73,24 +78,12 @@ export default function ValdemarsCoopPage() {
           </Select>
         </FormControl>
 
-        <TextField
-          label="Source text"
-          multiline
-          fullWidth
+        <TextBox
+          onChange={setSourceText}
+          value={sourceText}
           placeholder={`Enter source text from ${sourceType}`}
-          margin="normal"
-          className={styles["text-field"]}
-          InputProps={{
-            classes: {
-              root: styles["input-root"],
-              input: styles.input
-            }
-          }}
-          style={{
-            marginBottom: 0
-          }}
-          onChange={onSourceTextChanged}
-        />
+          label={"Source text"} />
+
       </Box>
 
       <Box
@@ -112,23 +105,12 @@ export default function ValdemarsCoopPage() {
           </Select>
         </FormControl>
 
-        <TextField
-          label="Shopping list"
-          multiline
-          fullWidth
-          margin="normal"
-          inputProps={{
-            readOnly: true
-          }}
-          className={styles["text-field"]}
-          InputProps={{
-            classes: {
-              root: styles["input-root"],
-              input: styles.input
-            }
-          }}
+        <TextBox
           value={destinationText}
-        />
+          label={"Shopping list"}
+          style={{
+            marginBottom: 10
+          }} />
 
         <Button
           style={{
@@ -137,10 +119,6 @@ export default function ValdemarsCoopPage() {
           onClick={onSyncronizeClicked}>
           Synkronisér
         </Button>
-
-        <TextBox onChange={newText => {
-          alert(newText);
-        }}></TextBox>
 
       </Box>
 

@@ -1,42 +1,37 @@
-import { useState } from "react";
+import { CSSProperties, useMemo, useState } from "react";
+import styles from "./TextBox.module.scss";
 
 export default function TextBox(props: {
-    onChange: (newText: string) => void
+    className?: string,
+    style?: CSSProperties,
+    onChange?: (newText: string) => void,
+    value: string,
+    placeholder?: string,
+    label: string
 }) {
-
-    let horisontalPadding = 15;
-    let verticalPadding = 5;
-    const [opacity, setOpacity] = useState(0.5);
-
+    const [isMouseOver, setIsMouseOver] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
+    const opacity = useMemo(() => isFocused || isMouseOver ? 1 : 0.5, [isFocused, isMouseOver]);
 
     return <>
+        <div>
+            {props.label}
+        </div>
         <textarea
+            className={props.className ? props.className : styles["text-field"]}
             style={{
-                outlineColor: "#16A085",
-                outlineWidth: 1.5,
-                outlineStyle: "solid",
-                borderRadius: 5,
-                width: "100%",
-                paddingLeft: horisontalPadding,
-                paddingRight: horisontalPadding,
-                paddingTop: verticalPadding,
-                paddingBottom: verticalPadding,
                 opacity: opacity,
-                transitionProperty: "opacity, background-color, color, outline-color",
-                transitionDuration: "350ms",
-               // ...props.style
+                ...props.style
             }}
             onChange={(e: any) => {
-                props.onChange(e.target.textContent)
+                props.onChange && props.onChange(e.target.value)
             }}
-            onMouseEnter={() => {
-                setOpacity(1)
-            }}
-            onMouseLeave={() => {
-                setOpacity(0.5)
-            }}
-            value="hej"
-        >
-        </textarea>
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            onMouseEnter={() => setIsMouseOver(true)}
+            onMouseLeave={() => setIsMouseOver(false)}
+            placeholder={props.placeholder}
+            value={props.value}
+        />
     </>
 }

@@ -1,0 +1,16 @@
+@import 'global';
+
+.sync {
+    outline-width: 1.5;
+    outline-style: solid;
+    outline-color: $color;
+    border-radius: 5px;
+    width: fit-content;
+    padding-left: $horisontal-padding;
+    padding-right: $horisontal-padding;
+    padding-top: $vertical-padding;
+    padding-bottom: $vertical-padding;
+    cursor: pointer;
+    transition-property: opacity, background-color, outline-color;
+    transition-duration: 350ms;
+}

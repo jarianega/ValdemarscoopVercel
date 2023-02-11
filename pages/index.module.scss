@@ -8,18 +8,5 @@
 
 .select {
     align-self: flex-start;
-}
-
-.text-field {
-    display: flex;
-    flex-grow: 1;
-
-    .input-root {
-        display: flex;
-        flex-grow: 1;
-
-        .input {
-            align-self: flex-start;
-        }
-    }
+    color: #16A085;
 }
