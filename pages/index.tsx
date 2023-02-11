@@ -1,9 +1,11 @@
-import { TextField, Container, FormControl, InputLabel, MenuItem, Select, Button } from "@mui/material";
+import { TextField, Container, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Box } from "@mui/system";
 import { ChangeEvent, useState } from "react";
 import { ShoppingList } from "../business-logic/shopping-list";
 import { ShoppingListFactory, SourceType } from "../business-logic/shopping-list-source/shopping-list-factory";
 import { ValdemarsroShoppingListFactory } from "../business-logic/shopping-list-source/valdemarsro-shopping-list-factory";
+import Button from "../components/Button";
+import TextBox from "../components/TextBox";
 import styles from "./index.module.scss";
 
 export default function ValdemarsCoopPage() {
@@ -129,13 +131,16 @@ export default function ValdemarsCoopPage() {
         />
 
         <Button
-          variant="outlined"
           style={{
             alignSelf: "flex-end"
           }}
           onClick={onSyncronizeClicked}>
-          Syncronize
+          Synkronisér
         </Button>
+
+        <TextBox onChange={newText => {
+          alert(newText);
+        }}></TextBox>
 
       </Box>
 
