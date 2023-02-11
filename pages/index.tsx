@@ -39,7 +39,7 @@ export default function ValdemarsCoopPage() {
     if (!shoppingList) {
       return;
     }
-    fetch("http://localhost:5040/syncronize-shopping-list", {
+    fetch("https://p9wf2m0x9l.execute-api.eu-west-1.amazonaws.com/default/synchronize-shopping-list", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
